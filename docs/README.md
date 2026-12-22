@@ -3,6 +3,7 @@
 | Document | For | What it covers |
 |---|---|---|
 | [`../README.md`](../README.md) | everyone | What the lab is for, a quick start, the console at a glance |
+| [`getting-started.md`](getting-started.md) | newcomers | Install, the offline demo, and a first real experiment on two local models |
 | [`operations.md`](operations.md) | operators | An experiment from start to finish; judging, facilitating, enriching, memory approval; tokens and keys; updating, backups; troubleshooting |
 | [`reference.md`](reference.md) | everyone | Every CLI command, every API endpoint and its token, every environment variable, the registry and experiment schemas |
 | [`architecture.md`](architecture.md) | developers | Components, code map, a run step by step, events and tables, the integrity rules, harness routes, extending the lab |

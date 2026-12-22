@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="t d">
+  <title id="t">How a run works</title>
+  <desc id="d">Blind first answers, anonymised critique and revision, synthesis, blind evaluation, gated memory write, all recorded as append-only events.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#858a96"/></marker>
+  </defs>
+  <rect width="1200" height="250" rx="16" fill="#111318"/>
+  <g font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <g stroke="#858a96" stroke-width="1.5" marker-end="url(#arr)">
+      <path d="M212 96H240"/><path d="M432 96H460"/><path d="M652 96H680"/><path d="M872 96H900"/>
+    </g>
+    <g>
+      <rect x="40" y="46" width="172" height="100" rx="12" fill="#1c2028" stroke="#7fc59a" stroke-width="1.5"/>
+      <text x="56" y="76" font-size="13" fill="#7fc59a" font-family="JetBrains Mono, Menlo, monospace">PHASE 0</text>
+      <text x="56" y="102" font-size="18" fill="#e7e4dc">Blind answers</text>
+      <text x="56" y="126" font-size="13" fill="#858a96">each model alone,</text>
+      <text x="56" y="142" font-size="13" fill="#858a96">behind a barrier</text>
+
+      <rect x="246" y="46" width="186" height="100" rx="12" fill="#1c2028" stroke="#7fa8d9" stroke-width="1.5"/>
+      <text x="262" y="76" font-size="13" fill="#7fa8d9" font-family="JetBrains Mono, Menlo, monospace">ROUNDS 1…n</text>
+      <text x="262" y="102" font-size="18" fill="#e7e4dc">Critique, revise</text>
+      <text x="262" y="126" font-size="13" fill="#858a96">peers anonymised,</text>
+      <text x="262" y="142" font-size="13" fill="#858a96">order randomised</text>
+
+      <rect x="466" y="46" width="186" height="100" rx="12" fill="#1c2028" stroke="#d9c35e" stroke-width="1.5"/>
+      <text x="482" y="76" font-size="13" fill="#d9c35e" font-family="JetBrains Mono, Menlo, monospace">SYNTHESIS</text>
+      <text x="482" y="102" font-size="18" fill="#e7e4dc">Joint answer</text>
+      <text x="482" y="126" font-size="13" fill="#858a96">rotating synthesiser,</text>
+      <text x="482" y="142" font-size="13" fill="#858a96">dissent kept</text>
+
+      <rect x="686" y="46" width="186" height="100" rx="12" fill="#1c2028" stroke="#e07a6e" stroke-width="1.5"/>
+      <text x="702" y="76" font-size="13" fill="#e07a6e" font-family="JetBrains Mono, Menlo, monospace">EVALUATION</text>
+      <text x="702" y="102" font-size="18" fill="#e7e4dc">Scored blind</text>
+      <text x="702" y="126" font-size="13" fill="#858a96">no arm, model or run</text>
+      <text x="702" y="142" font-size="13" fill="#858a96">shown to judges</text>
+
+      <rect x="906" y="46" width="254" height="100" rx="12" fill="#1c2028" stroke="#e8a04a" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="922" y="76" font-size="13" fill="#e8a04a" font-family="JetBrains Mono, Menlo, monospace">MEMORY (memory arms)</text>
+      <text x="922" y="102" font-size="18" fill="#e7e4dc">Gated write</text>
+      <text x="922" y="126" font-size="13" fill="#858a96">versioned, with lineage;</text>
+      <text x="922" y="142" font-size="13" fill="#858a96">a human may approve it</text>
+    </g>
+    <rect x="40" y="176" width="1120" height="42" rx="10" fill="#1c2028" stroke="#2d3340"/>
+    <text x="60" y="202" font-size="14" fill="#e7e4dc"><tspan fill="#e8a04a" font-family="JetBrains Mono, Menlo, monospace">EVENT LOG</tspan>   every context, reply, retry and human action: append-only, stored by SHA-256, resumable without repeating a call</text>
+  </g>
+</svg>
