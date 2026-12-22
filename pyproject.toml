@@ -1,7 +1,7 @@
 [project]
 name = "parley-lab"
 version = "0.9.1"
-description = "Multi-model continuity lab: event-sourced multi-agent debate experiments with blinded evaluation."
+description = "A lab for multi-model debate and memory experiments: event-sourced runs with blind evaluation."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"

@@ -1,4 +1,4 @@
-"""Parley lab: multi-model continuity experiments.
+"""Parley lab: multi-model debate and memory experiments.
 
 Preserve what was said. Attribute what was inferred. Test what improved.
 """
