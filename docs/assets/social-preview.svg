@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16191f"/><stop offset="1" stop-color="#0d0f13"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e8a04a" stop-opacity="0.35"/><stop offset="1" stop-color="#e8a04a" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2d3340" stroke-width="0.7" opacity="0.5"/></pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <g transform="translate(960 300) scale(1.55)">
+    <circle r="120" fill="url(#glow)"/>
+    <g stroke="#e8a04a" stroke-width="1.4" fill="none" opacity="0.75">
+      <path d="M0 0 L-92 -62"/><path d="M0 0 L96 -50"/><path d="M0 0 L8 104"/>
+      <path d="M-92 -62 Q0 -120 96 -50" stroke="#7fa8d9" stroke-dasharray="4 6"/>
+      <path d="M96 -50 Q110 50 8 104" stroke="#7fa8d9" stroke-dasharray="4 6"/>
+      <path d="M8 104 Q-110 60 -92 -62" stroke="#7fa8d9" stroke-dasharray="4 6"/>
+    </g>
+    <circle cx="-92" cy="-62" r="15" fill="#1c2028" stroke="#7fc59a" stroke-width="2"/>
+    <circle cx="96" cy="-50" r="15" fill="#1c2028" stroke="#7fa8d9" stroke-width="2"/>
+    <circle cx="8" cy="104" r="15" fill="#1c2028" stroke="#d9c35e" stroke-width="2"/>
+    <g font-family="JetBrains Mono, Menlo, monospace" font-size="13" fill="#e7e4dc" text-anchor="middle">
+      <text x="-92" y="-57">A</text><text x="96" y="-45">B</text><text x="8" y="109">C</text>
+    </g>
+    <circle r="24" fill="#1c2028" stroke="#e8a04a" stroke-width="2"/>
+    <path transform="translate(-12 -14) scale(0.75)" d="M16 4c3.5 5.5 7 8 7 13.5a7 7 0 0 1-14 0c0-3.4 2.2-5.6 3.4-7.8 1.1 3.4 3.6 3.4 3.6 0 0-2.3 0-3.6 0-5.7z" fill="#e8a04a"/>
+    <circle cx="-46" cy="-31" r="3.5" fill="#e8a04a"/><circle cx="48" cy="-25" r="3.5" fill="#e8a04a"/><circle cx="4" cy="52" r="3.5" fill="#e8a04a"/>
+  </g>
+  <g transform="translate(90 0)">
+    <path transform="translate(0 168) scale(2.6)" d="M16 4c3.5 5.5 7 8 7 13.5a7 7 0 0 1-14 0c0-3.4 2.2-5.6 3.4-7.8 1.1 3.4 3.6 3.4 3.6 0 0-2.3 0-3.6 0-5.7z" fill="#e8a04a"/>
+    <text x="100" y="242" font-family="Iowan Old Style, Charter, Georgia, serif" font-size="108" fill="#f2ead8">Parley</text>
+    <text x="4" y="318" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="30" fill="#e7e4dc">A lab for multi-model debate</text>
+    <text x="4" y="358" font-family="Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="30" fill="#e7e4dc">and memory experiments</text>
+    <text x="4" y="418" font-family="JetBrains Mono, Menlo, monospace" font-size="18" fill="#858a96">event-sourced · blind-evaluated · nothing overwritten</text>
+    <g font-family="JetBrains Mono, Menlo, monospace" font-size="17">
+      <rect x="4" y="478" width="150" height="38" rx="19" fill="none" stroke="#e8a04a"/><text x="79" y="503" text-anchor="middle" fill="#e8a04a">Apache-2.0</text>
+      <rect x="168" y="478" width="150" height="38" rx="19" fill="none" stroke="#7fa8d9"/><text x="243" y="503" text-anchor="middle" fill="#7fa8d9">Python 3.12</text>
+      <rect x="332" y="478" width="190" height="38" rx="19" fill="none" stroke="#7fc59a"/><text x="427" y="503" text-anchor="middle" fill="#7fc59a">protocol v0.1</text>
+    </g>
+  </g>
+  <text x="90" y="590" font-family="JetBrains Mono, Menlo, monospace" font-size="17" fill="#5f6470">github.com/thejustinjames/parley</text>
+</svg>
