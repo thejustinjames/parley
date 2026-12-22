@@ -103,7 +103,7 @@ step, no third-party code, and it works on a phone.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/console-matrix.png" alt="The run matrix of an experiment"></td>
+<td width="50%"><img src="docs/assets/console-overview.png" alt="The overview: experiments, runs and live activity"></td>
 <td width="50%"><img src="docs/assets/console-live.png" alt="The live map of servers and models"></td>
 </tr>
 </table>
