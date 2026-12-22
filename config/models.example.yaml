@@ -1,0 +1,87 @@
+# Model registry. Copy to config/models.yaml and pin real identifiers at run time.
+# Record exact IDs, snapshots, context lengths, quantisation, runtime and pricing.
+# Never put API keys here: api_key_env names the environment variable that holds one.
+# Marketing labels such as "latest" or "best" are not reproducible configurations.
+
+populations:
+  frontier:
+    - agent_id: f-openai
+      provider: openai
+      model_id: "REPLACE-with-pinned-openai-model-id"
+      family: openai
+      api_key_env: OPENAI_API_KEY
+      temperature: null        # reasoning models reject sampling parameters
+      effort: medium
+      pricing: {input_per_mtok_usd: 0.0, output_per_mtok_usd: 0.0, source: "REPLACE: provider pricing page", checked_on: null}
+    - agent_id: f-anthropic
+      provider: anthropic
+      model_id: "claude-opus-5-5"
+      family: anthropic
+      api_key_env: ANTHROPIC_API_KEY
+      temperature: null        # current Claude models reject temperature; logged as unsupported
+      effort: medium
+      pricing: {input_per_mtok_usd: 4.00, output_per_mtok_usd: 20.00, source: "verify on platform.claude.com before each run", checked_on: null}
+    - agent_id: f-google
+      provider: gemini
+      model_id: "REPLACE-with-pinned-gemini-model-id"   # preflight checks it exists for the key
+      family: google
+      api_key_env: GEMINI_API_KEY        # set it in the console: Settings > API keys
+      pricing: {input_per_mtok_usd: 0.0, output_per_mtok_usd: 0.0, source: "REPLACE", checked_on: null}
+
+  # Frontier models through the operator's logged-in sessions instead of API keys.
+  # A harness is a different condition from the API (see docs/architecture.md, harness routes): keep these
+  # in their own population and never compare them with API runs as if they were the same.
+  frontier_sessions:
+    - agent_id: fs-claude
+      provider: claude-cli               # `claude -p`, no tools, no settings, our system prompt
+      model_id: "claude-opus-5-5"
+      family: anthropic
+    - agent_id: fs-codex
+      provider: codex-cli                # `codex exec`, isolated CODEX_HOME, read-only sandbox
+      model_id: "REPLACE-with-a-model-your-codex-login-offers"
+      family: openai
+      effort: low
+    - agent_id: fs-google
+      provider: gemini                   # Google goes through the API
+      model_id: "REPLACE-with-pinned-gemini-model-id"
+      family: google
+      api_key_env: GEMINI_API_KEY
+
+  local:
+    # Three different weight families, not three variants of one base model.
+    - agent_id: l-a
+      provider: local
+      base_url: "http://10.0.0.10:8000/v1"
+      model_id: "REPLACE-family-A-model"
+      family: family-a
+      quantization: "REPLACE e.g. Q4_K_M / AWQ / bf16"
+      runtime: "REPLACE e.g. vllm 0.x (ROCm) or llama.cpp build"
+      hardware: "Ryzen AI Max+ 395 (verify observed RAM and GPU offload)"
+    - agent_id: l-b
+      provider: local
+      base_url: "http://10.0.0.10:8001/v1"
+      model_id: "REPLACE-family-B-model"
+      family: family-b
+    - agent_id: l-c
+      provider: local
+      base_url: "http://10.0.0.10:8002/v1"
+      model_id: "REPLACE-family-C-model"
+      family: family-c
+
+# Optional model judges. A judge never grades a population containing its own family.
+judges: []
+
+# A model behind an MCP server: add an endpoint like this and an agent with provider mcp.
+# endpoints:
+#   lab-mcp:
+#     kind: mcp
+#     base_url: "mcp://lab-mcp"
+#     max_concurrency: 2
+#     mcp:
+#       transport: http                 # or stdio, with command and args
+#       url: "http://gateway.example.internal:PORT/mcp"
+#       headers_env: {Authorization: LAB_MCP_TOKEN}   # value of the env var is sent as the header
+#       tool: "chat"                    # the server's model-calling tool
+#       arguments: {model: "{model}", prompt: "{prompt}", system: "{system}", max_tokens: "{max_tokens}"}
+#       result_text_field: "text"       # where the reply is in structured content, if not plain text
+#       result_model_field: "model"     # where the server reports the model, if it does

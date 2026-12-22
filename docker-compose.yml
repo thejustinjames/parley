@@ -1,0 +1,57 @@
+# Private by default: every port binds to 127.0.0.1. Put the console behind your own
+# authenticated reverse proxy or VPN before exposing it to anything else.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: parley
+      POSTGRES_USER: parley_owner
+      POSTGRES_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?set in .env}
+      PARLEY_SERVICE_PASSWORD: ${PARLEY_SERVICE_PASSWORD:?set in .env}
+      PARLEY_ADMIN_DB_PASSWORD: ${PARLEY_ADMIN_DB_PASSWORD:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations:/parley-migrations:ro
+      - ./deploy/postgres-init:/docker-entrypoint-initdb.d:ro
+    ports: ["127.0.0.1:5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parley_owner -d parley"]
+      interval: 5s
+      retries: 20
+
+  # Optional. MinIO no longer publishes public images, so point MINIO_IMAGE at the build
+  # your lab already uses, or skip this service and set MINIO_ENDPOINT to the existing
+  # lab MinIO in .env. Start it with: docker compose --profile minio up
+  minio:
+    profiles: ["minio"]
+    image: ${MINIO_IMAGE:-minio/minio}
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-}
+    volumes: [miniodata:/data]
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+
+  api:
+    build: .
+    depends_on:
+      postgres: {condition: service_healthy}
+    env_file: .env
+    environment:
+      PARLEY_DATABASE_URL: postgresql://parley_service:${PARLEY_SERVICE_PASSWORD}@postgres:5432/parley
+      PARLEY_ADMIN_DATABASE_URL: postgresql://parley_admin_login:${PARLEY_ADMIN_DB_PASSWORD}@postgres:5432/parley
+      PARLEY_OBJECT_ROOT: /app/var/objects   # used when PARLEY_OBJECT_STORE=file
+      PARLEY_MODELS: /app/config/models.yaml
+    volumes:
+      - ./config:/app/config:ro
+      - ./tasks:/app/tasks:ro
+      - objects:/app/var/objects
+      # CA certificates of self-signed model gateways, for endpoints' ca_bundle paths
+      - ${PARLEY_CERTS_DIR:-./certs}:/home/parley/.config/llama-client:ro
+    ports: ["127.0.0.1:8600:8600"]
+    command: ["parley", "serve", "--host", "0.0.0.0", "--port", "8600"]
+
+volumes:
+  pgdata:
+  miniodata:
+  objects:

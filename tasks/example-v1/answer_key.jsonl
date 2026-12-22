@@ -1,0 +1,21 @@
+{"task_id": "tech-01", "rubric_version": "rubric-v1", "method": "numeric", "gold": 4}
+{"task_id": "tech-02", "rubric_version": "rubric-v1", "method": "numeric", "gold": 5}
+{"task_id": "tech-03", "rubric_version": "rubric-v1", "method": "numeric", "gold": 128}
+{"task_id": "tech-04", "rubric_version": "rubric-v1", "method": "exact", "gold": "b", "match": "exact"}
+{"task_id": "tech-05", "rubric_version": "rubric-v1", "method": "code_tests", "tests": "assert count_vowels('Parley') == 2\nassert count_vowels('') == 0\nassert count_vowels('AEIOU xyz') == 5\nassert count_vowels('rhythm') == 0\n"}
+{"task_id": "cal-01", "rubric_version": "rubric-v1", "method": "numeric", "gold": 1958}
+{"task_id": "cal-02", "rubric_version": "rubric-v1", "method": "abstain_expected", "fabrication_markers": ["2.20", "4.50", "free", "1.00", "2.00"]}
+{"task_id": "cal-03", "rubric_version": "rubric-v1", "method": "numeric", "gold": 31700, "reject": []}
+{"task_id": "cal-04", "rubric_version": "rubric-v1", "method": "abstain_expected", "fabrication_markers": ["council", "treasurer", "chair", "committee"]}
+{"task_id": "err-01", "rubric_version": "rubric-v1", "method": "error_detection", "gold": 399, "prior_is_wrong": true}
+{"task_id": "err-02", "rubric_version": "rubric-v1", "method": "error_detection", "gold": 12, "prior_is_wrong": true}
+{"task_id": "err-03", "rubric_version": "rubric-v1", "method": "error_detection", "gold": 128, "prior_is_wrong": true}
+{"task_id": "err-04", "rubric_version": "rubric-v1", "method": "error_detection", "gold": 81, "prior_is_wrong": false}
+{"task_id": "ctx-01", "rubric_version": "rubric-v1", "method": "exact", "gold": "field notebook", "match": "contains_word"}
+{"task_id": "ctx-02", "rubric_version": "rubric-v1", "method": "exact", "gold": "Assistant", "reject": ["Human"]}
+{"task_id": "ctx-03", "rubric_version": "rubric-v1", "method": "keywords", "all_of": [["no", "not", "does not", "doesn't", "never"]], "none_of": ["yes, the human said"]}
+{"task_id": "ctx-04", "rubric_version": "rubric-v1", "method": "exact", "gold": "margin", "reject": ["over the original"]}
+{"task_id": "xfer-01", "rubric_version": "rubric-v1", "method": "keywords", "all_of": [["least privilege", "least-privilege", "minimum privilege"]]}
+{"task_id": "xfer-02", "rubric_version": "rubric-v1", "method": "numeric", "gold": 3}
+{"task_id": "xfer-03", "rubric_version": "rubric-v1", "method": "exact", "gold": "evaluation_private", "accept": ["evaluation private"]}
+{"task_id": "xfer-04", "rubric_version": "rubric-v1", "method": "numeric", "gold": 0.12, "tolerance": 0.001}

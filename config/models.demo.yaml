@@ -1,0 +1,11 @@
+# Offline demo registry: deterministic mock agents. No network, no keys, not real models.
+populations:
+  frontier:
+    - {agent_id: mock-f1, provider: mock, model_id: mock-frontier-1, family: mock-a, pricing: {input_per_mtok_usd: 1.0, output_per_mtok_usd: 5.0, source: mock}}
+    - {agent_id: mock-f2, provider: mock, model_id: mock-frontier-2, family: mock-b, pricing: {input_per_mtok_usd: 1.0, output_per_mtok_usd: 5.0, source: mock}}
+    - {agent_id: mock-f3, provider: mock, model_id: mock-frontier-3, family: mock-c, pricing: {input_per_mtok_usd: 1.0, output_per_mtok_usd: 5.0, source: mock}}
+  local:
+    - {agent_id: mock-l1, provider: mock, model_id: mock-local-1, family: mock-d}
+    - {agent_id: mock-l2, provider: mock, model_id: mock-local-2, family: mock-e}
+    - {agent_id: mock-l3, provider: mock, model_id: mock-local-3, family: mock-f}
+judges: []

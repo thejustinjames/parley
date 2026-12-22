@@ -1,0 +1,41 @@
+# Illustrative run configuration (protocol section 10). Freeze the task bank first and
+# import the canonical source; paste their real hashes below.
+experiment_id: parley-pilot-001
+title: "Parley pilot 001"
+source: "minio://parley/canonical_source/<sha256>/original.md"
+source_sha256: "REPLACE_WITH_VERIFIED_SHA256"
+task_bank: "tasks/example-v1"
+task_bank_sha256: null       # set to freeze.json bank_sha256 to pin it
+arms: [solo, solo_memory, ensemble, debate, debate_memory, ensemble_memory]
+populations: [frontier, local]
+replicates: 3
+rounds_max: 3
+solo_agent: {frontier: f-anthropic, local: l-a}
+sampling:
+  temperature: 0.2
+  seed: 42          # unsupported seeds are logged per adapter
+budgets:
+  max_output_tokens_per_agent_round: 1500
+  max_total_tokens_per_run: 18000      # output tokens across the run
+  max_input_tokens_per_run: 600000
+  max_usd_per_run: 2.00   # example cap; check provider pricing before each run
+memory:
+  mode: event_sourced
+  handover: full           # full | summary | none
+  max_context_tokens: 4000
+  write_after_score: true
+  provenance_required: true
+  include_score_feedback: false
+  require_human_approval: false
+rules:
+  no_tool_actions_without_human_approval: true
+  do_not_modify_source: true
+  preserve_disagreement: true
+  blind_initial_answers: true
+evaluation:
+  allow_code_execution: false
+  judge_ids: []
+facilitation:
+  allow_facilitator_messages: true
+  pause_after_each_round: false
+  agent_visible_annotations: false

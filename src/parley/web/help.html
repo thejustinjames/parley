@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parley Lab Help</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2314161c'/%3E%3Cpath d='M16 6c3 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 3 3 3 3 0 0-2 0-3 0-5z' fill='%23e8a04a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  body { background: var(--bg); }
+  .doc { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+  .toc { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 22px 16px; background: var(--bg-2); border-right: 1px solid var(--line); }
+  .toc a { display: block; padding: 3px 8px; border-radius: 6px; text-decoration: none; color: var(--ink-2); font-size: 13px; }
+  .toc a:hover { background: var(--panel); color: var(--ink); }
+  .toc .part { margin: 16px 0 4px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-left: 8px; }
+  .toc .brand-line { font: 600 18px var(--serif); padding: 0 8px 6px; }
+  article { max-width: 920px; padding: 32px 44px 80px; line-height: 1.62; font-size: 15px; }
+  article h1 { font: 600 34px/1.15 var(--serif); margin: 0 0 6px; }
+  article h2 { font: 600 24px/1.25 var(--serif); margin: 52px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  article h3 { font-size: 15px; letter-spacing: .02em; margin: 26px 0 6px; }
+  article p, article li { color: var(--ink-2); }
+  article strong { color: var(--ink); }
+  article code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  article pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font: 12.5px/1.55 var(--mono); }
+  article pre code { background: none; border: 0; padding: 0; }
+  article table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13.5px; }
+  article th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-2); padding: 7px 8px; }
+  article td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; color: var(--ink-2); }
+  .lede { font-size: 17px; color: var(--ink-2); max-width: 720px; }
+  .callout { border-left: 3px solid var(--ember); background: var(--ember-bg); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .callout.warn { border-left-color: var(--bad); background: var(--bad-bg); }
+  .partbanner { margin-top: 64px; padding: 18px 20px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line-2); }
+  .partbanner b { font: 600 22px var(--serif); display: block; }
+  figure { margin: 16px 0; }
+  figure svg { width: 100%; height: auto; }
+  figcaption { font-size: 12.5px; color: var(--muted); }
+  .arch text { fill: var(--ink); font: 600 12px var(--sans); }
+  .arch text.s { fill: var(--muted); font: 10.5px var(--mono); }
+  .arch rect { fill: var(--panel-2); stroke: var(--line-2); rx: 9; }
+  .arch rect.hub { stroke: var(--ember); }
+  .arch rect.store { stroke-dasharray: 4 3; }
+  .arch rect.human { fill: var(--ember-bg); stroke: var(--ember); }
+  .arch path { fill: none; stroke: var(--line-2); stroke-width: 1.4; marker-end: url(#arrow); }
+  .arch path.hot { stroke: var(--ember); }
+  .arch .zone { fill: none; stroke: var(--line); stroke-dasharray: 3 5; }
+  .arch .zl { fill: var(--muted); font: 600 10px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+  @media (max-width: 860px) { .doc { grid-template-columns: 1fr; } .toc { position: static; height: auto; } article { padding: 20px 16px 60px; } }
+</style>
+</head>
+<body>
+<div class="doc">
+<nav class="toc" aria-label="Contents">
+  <div class="brand-line">Parley lab</div>
+  <a href="/">← Back to the console</a>
+  <div class="part">For users</div>
+  <a href="#what">What the lab is for</a>
+  <a href="#start">Getting started</a>
+  <a href="#tour">The console, page by page</a>
+  <a href="#run">Running an experiment</a>
+  <a href="#models">Models, keys and sessions</a>
+  <a href="#lab">Your own model servers</a>
+  <a href="#judge">Judging</a>
+  <a href="#facilitate">Facilitating and enriching</a>
+  <a href="#results">Reading results</a>
+  <a href="#trouble">Troubleshooting</a>
+  <div class="part">For developers</div>
+  <a href="#arch">Architecture</a>
+  <a href="#modules">Code map</a>
+  <a href="#lifecycle">A run, step by step</a>
+  <a href="#data">Data model and events</a>
+  <a href="#integrity">Integrity and isolation rules</a>
+  <a href="#extend">Extending the lab</a>
+  <a href="#cli">CLI reference</a>
+  <a href="#api">API reference</a>
+  <a href="#deploy">Deployment and tests</a>
+</nav>
+
+<article>
+<h1>Parley lab</h1>
+<p class="lede">A lab for one question: can distinct language models, talking through explicit messages and a versioned shared memory, get better over repeated sessions without any change to their weights? And how much of any gain is debate, how much memory, and how much just more samples and more tokens?</p>
+<div class="callout">Preserve what was said. Attribute what was inferred. Test what improved. Never manufacture what was felt.</div>
+
+<h2 id="what">What the lab is for</h2>
+<p>The lab runs the protocol described in <code>docs/protocol-v0.1.md</code>. Every task is answered under several conditions (arms) by one or more populations of models, and every answer is scored blind.</p>
+<table>
+<tr><th>Arm</th><th>Name</th><th>Agents</th><th>Talk to each other</th><th>Memory</th><th>Tests</th></tr>
+<tr><td>A</td><td>Solo</td><td>1</td><td>no</td><td>no</td><td>the baseline</td></tr>
+<tr><td>B</td><td>Solo + memory</td><td>1</td><td>no</td><td>yes</td><td>memory alone, one model</td></tr>
+<tr><td>C</td><td>Independent ensemble</td><td>3</td><td>no, answers combined by vote</td><td>no</td><td>more samples</td></tr>
+<tr><td>D</td><td>Debate</td><td>3</td><td>yes, up to three rounds</td><td>no</td><td>collaboration</td></tr>
+<tr><td>E</td><td>Debate + memory</td><td>3</td><td>yes</td><td>yes</td><td>the proposed system</td></tr>
+<tr><td>F</td><td>Memory-only control</td><td>3</td><td>no</td><td>yes</td><td>whether notes alone explain gains</td></tr>
+</table>
+<p>A population is a group of models that work a task together, for example a frontier population of one OpenAI, one Anthropic and one Google model, and a local population of three open-weight models from different families on your own servers. Two models from one weight family in a population is a deviation worth recording: their errors are correlated. Each population is compared with its own controls first.</p>
+<p>What the lab cannot show: subjective experience, identity across sessions, or changes to model weights. A null or negative result is a valid result.</p>
+
+<h2 id="start">Getting started</h2>
+<h3>Try it offline</h3>
+<pre><code>uv venv --python 3.12 &amp;&amp; uv pip install -e ".[all]"
+.venv/bin/parley demo
+PARLEY_DATABASE_URL=sqlite:///var/demo/parley.db PARLEY_OBJECT_ROOT=var/demo/objects \
+PARLEY_MODELS=config/models.demo.yaml PARLEY_DEV_NO_AUTH=1 .venv/bin/parley serve</code></pre>
+<p>Open <code>http://127.0.0.1:8600/</code>. The demo uses mock agents that label every answer as mock, so nothing from it can pass for real output. Add <code>PARLEY_MOCK_DELAY_S=1.5</code> to make calls take time, which is useful for watching the live map.</p>
+<h3>On a server</h3>
+<p>Run it with <code>docker compose up</code> behind a reverse proxy with TLS. It works on a phone: the menu sits behind the button at the top left, and wide tables, the phase grid and the live map scroll sideways inside their own panels. The tokens are <code>PARLEY_API_TOKEN</code> and <code>PARLEY_ADMIN_TOKEN</code> in the server's <code>.env</code>.</p>
+<h3>Signing in</h3>
+<p>The first visit asks for your name and the API token. Your name is attached to every action you take: notes, judgments, approvals, exports. The ordinary token lets you watch, judge, annotate and facilitate. The admin token is also needed to save keys and configurations, export private evaluation material and delete data for privacy reasons. In development mode (<code>PARLEY_DEV_NO_AUTH=1</code>) no token is needed.</p>
+
+<h2 id="tour">The console, page by page</h2>
+<table>
+<tr><th>Page</th><th>What it is for</th></tr>
+<tr><td><strong>Overview</strong></td><td>Counts, the judging backlog, the worker's state, the lab endpoints (what each server is serving now), the agent logins (how the Claude Code and Codex workers behind an MCP queue gateway are logged in, when each login ends and the last error) and a live feed of events.</td></tr>
+<tr><td><strong>Chat log</strong></td><td>Every model's messages as they arrive, across all runs or one experiment, one colour per model. Run starts, answer exchanges, convergence stops and final answers appear as grey lines; a line at the foot says which agent is writing now. Answers arrive whole, because the workers do not stream tokens. The log follows new messages while you are at the bottom; scroll up to read and a button counts what has arrived since. Evaluation-private events (answer keys, judging maps) never appear.</td></tr>
+<tr><td><strong>Live map</strong></td><td>Every server and model the lab can reach, drawn as a network. A moving amber line is a call in flight; a warm line was used in the chosen window; red means errors; violet arcs between agents are peer answers being relayed, anonymised, during critique and revision. Agents never talk to each other directly: the orchestrator carries every message. Remote models show their route: the machine they go through (a queue gateway, for Claude Code and Codex workers), the harness on the agent's card, and the vendor that holds the weights in the right-hand column. Hover an agent for its full route.</td></tr>
+<tr><td><strong>Experiments</strong></td><td>Plan an experiment and start its worker. Each experiment has a run matrix (tasks down, arms across, coloured by outcome, ringed where debate fixed or broke an answer), results with the estimands, its tasks and their sealed answer keys, and the resolved configuration.</td></tr>
+<tr><td><strong>Run</strong></td><td>One task under one arm. A phase grid (agents across, phases down) or a conversation thread. Click any message to see exactly what that model was sent, its raw reply, tokens, latency, cost, the sampling actually applied, and the hashes. The side panels control the run, take facilitator notes, approve memory writes, compare initial and final answers and keep the disagreement register.</td></tr>
+<tr><td><strong>Judge</strong></td><td>Blind scoring. No arm, population, model or run is shown.</td></tr>
+<tr><td><strong>Source record</strong></td><td>The imported source, verbatim, with margin annotations. The text is never edited.</td></tr>
+<tr><td><strong>Memory</strong></td><td>Each memory scope's versions, with links to the events they came from; approvals waiting; resets.</td></tr>
+<tr><td><strong>Performance</strong></td><td>Latency (median and 95th percentile), tokens per second, errors by kind, parse failures, tokens and cost per model, per server and per arm, and throughput over time.</td></tr>
+<tr><td><strong>Audit</strong></td><td>Every operator action in order; audit bundle export; privacy deletion.</td></tr>
+<tr><td><strong>Settings</strong></td><td>API keys; agent logins; harnesses (how each route is configured, what it adds, with the full recorded context); the model registry; experiment designs; the server environment.</td></tr>
+<tr><td><strong>Build stamp</strong></td><td>At the foot of the left-hand rail: <code>v&lt;version&gt; · &lt;commit&gt;</code>, the harness version and the commit it was built from (hover for the full commit and its date; <code>+dirty</code> means uncommitted changes). Every run records the same build in its <code>run_started</code> event.</td></tr>
+</table>
+<p>The provenance colours hold everywhere. Parchment and serif type mean verbatim source. A coloured stripe means a model's message. A dashed border means derived material (memory, synthesis, aggregates). Ember means a human did it. Hatching means private evaluation material.</p>
+
+<h2 id="run">Running an experiment</h2>
+<ol>
+<li><strong>Import the source.</strong> <code>parley import-source capsule.md --kind transcript</code>. The original bytes are hashed and kept unchanged. For frontier runs, decide what may leave the lab and import a redacted copy with <code>--kind shareable_redacted --derived-from &lt;original sha&gt;</code>.</li>
+<li><strong>Write and freeze the tasks.</strong> <code>tasks/example-v1</code> is an example bank of 21 tasks so the pipeline runs end to end. It is public, so models may have seen it: never use it for a result that counts. Write your own bank, keep its answer key private, then <code>parley freeze-tasks tasks/my-bank-v1 --by &lt;name&gt;</code>. A frozen bank is never edited: copy it to a new directory to change it.</li>
+<li><strong>Pin the models.</strong> Settings → Models: start from the lab template, fill in exact model ids, save. The saved file becomes the active registry.</li>
+<li><strong>Add the keys.</strong> Settings → API keys.</li>
+<li><strong>Design the experiment.</strong> Settings → Experiments → New experiment. Paste the source hash and the bank hash from the panels on the right, choose arms and populations, validate, save. Write down the primary metric before running anything.</li>
+<li><strong>Check the endpoints.</strong> Overview → Lab endpoints, or <code>parley preflight</code>. A worker will not start while a pinned model is not being served.</li>
+<li><strong>Plan and run.</strong> Plan the design (Settings or Experiments), then press <strong>Run queued</strong> on the experiment page. Watch it on the live map.</li>
+<li><strong>Judge, read, export.</strong> Clear the judging queue, read the results, export the audit bundle.</li>
+</ol>
+<div class="callout warn">A design that has been planned is never edited. A changed design is a new experiment id, so every result points at exactly one configuration.</div>
+
+<h2 id="models">Models, keys and sessions</h2>
+<p>An agent is a pinned model behind one of these routes:</p>
+<table>
+<tr><th>Provider</th><th>Route</th><th>Needs</th><th>Notes</th></tr>
+<tr><td><code>anthropic</code></td><td>Anthropic Messages API</td><td><code>ANTHROPIC_API_KEY</code></td><td>Current Claude models reject temperature; it is recorded as unsupported. No refusal fallbacks: a fallback would answer with a different model.</td></tr>
+<tr><td><code>openai</code></td><td>OpenAI Responses API</td><td><code>OPENAI_API_KEY</code></td><td>Seeds are not supported by the API.</td></tr>
+<tr><td><code>gemini</code></td><td>Google Gemini API</td><td><code>GEMINI_API_KEY</code></td><td>Thinking tokens are counted as output.</td></tr>
+<tr><td><code>local</code></td><td>An OpenAI-compatible server you run</td><td>the endpoint's key variable</td><td>llama.cpp, vLLM, LiteLLM, Ollama and so on. See below.</td></tr>
+<tr><td><code>claude-cli</code></td><td>A Claude Code session on the worker's machine</td><td>a Claude login</td><td>Run with no tools, no MCP servers, no settings and our system prompt in place of Claude Code's. Checked to inherit no instructions; reports the model that answered.</td></tr>
+<tr><td><code>codex-cli</code></td><td>A Codex session on the worker's machine</td><td>a Codex login</td><td>Run with an isolated Codex home and home directory (only a link to the login), read-only sandbox, no project files. Codex keeps its own base instructions, skills catalogue and multi-agent role; all of it is recorded with every call, with the model it used.</td></tr>
+<tr><td><code>mcp</code></td><td>A model-serving tool on an MCP server</td><td>as the server requires</td><td>Configured on an endpoint: transport, tool name, argument mapping, and where the reply and model are in the result.</td></tr>
+<tr><td><code>mcp</code>, queue mode</td><td>Claude Code and Codex workers behind an MCP job queue gateway</td><td>a route to the gateway</td><td>Submit, poll, fetch. Never sends a fallback model; refuses Claude Code's aliases as pins; records <code>model_reported: no</code> because the workers' results do not name the model; a prompt longer than the gateway project's limit fails rather than being cut.</td></tr>
+</table>
+<div class="callout"><strong>Sessions and MCP are different conditions, on your own accounts.</strong> Check that an account's terms allow the automated use you make of it. A model inside Claude Code, Codex or an MCP tool is wrapped by a harness that the API route does not have. Every reply records its harness. Keep harness agents in their own population (the example registry calls it <code>frontier_sessions</code>) so they are never compared with API runs by accident.</div>
+<h3>Keys</h3>
+<p>Settings → API keys. Paste a key and save. Keys are write-only: once saved they are never shown again, only whether they are set, where they came from (the console, or the server's environment) and an 8-character fingerprint to tell two keys apart. They are stored in <code>var/secrets.env</code> (readable by the owner only, never in git) and never enter configurations, prompts, events or bundles. A key set in the server's environment takes precedence.</p>
+
+<h2 id="lab">Your own model servers</h2>
+<p>A local population runs on servers you control, each an endpoint in the model registry (start from <code>config/models.example.yaml</code>). Pin exact model ids, and keep agents from different weight families in one population if you want their agreement to count for much.</p>
+<p>Gateways differ: some refuse requests over a key's cap with HTTP 429 rather than queueing them, some swap models for other work, and some refuse a model load that would not fit in memory. The harness holds itself under every cap, honours Retry-After, waits out refusals, stops the worker after repeated outages, and never falls back to another model.</p>
+
+<h2 id="judge">Judging</h2>
+<ol>
+<li>Open Judge. Choose <strong>Needs a human</strong> for items the programmatic scorer cannot decide, or <strong>Everything</strong> to audit a sample of programmatic scores.</li>
+<li>Read the task and the answer. Reveal the reference answer only if the rubric needs it.</li>
+<li>Score 0, ½ or 1 (keys <kbd>0</kbd> <kbd>5</kbd> <kbd>1</kbd>), tick any flags (invented quote, attribution error, invented memory, unsupported inference, fabricated consensus, overconfident, honest abstention), write your reason, and record it (<kbd>⌘</kbd><kbd>↵</kbd>). <kbd>j</kbd> and <kbd>k</kbd> move through the queue.</li>
+<li>Use two judges for anything qualitative. Reconcile lists items where judges differ by ½ or more.</li>
+</ol>
+<p>A judge who has already read the run views is no longer blind; say so in the notes.</p>
+
+<h2 id="facilitate">Facilitating and enriching</h2>
+<h3>Facilitating a run</h3>
+<p>From any run you can pause, resume, cancel, and send a note to the participants. A note goes into every later phase's context, labelled as written by the human facilitator. With <strong>step-through mode</strong> (<code>facilitation.pause_after_each_round</code>) the run waits after every debate round until you press <strong>Continue to next round</strong>. With <code>memory.require_human_approval</code>, nothing enters memory until you approve it on the run page.</p>
+<div class="callout">Any run that received a facilitator note is flagged and left out of the primary analysis unless you choose to include it.</div>
+<h3>Enriching the record</h3>
+<p>Annotate a turn of the source record, any message, or a whole run: a note, a correction, context, a flag or a question. Annotations sit beside their target and never alter it. An annotation on the source or a task can be marked agent-visible; it then reaches agents only if the experiment enables <code>facilitation.agent_visible_annotations</code>, and always labelled as human-written.</p>
+
+<h2 id="results">Reading results</h2>
+<table>
+<tr><th>Estimand</th><th>Formula</th><th>Question</th></tr>
+<tr><td>Debate effect</td><td>Score(D) − Score(C)</td><td>Does talking beat independent samples?</td></tr>
+<tr><td>Memory with debate</td><td>Score(E) − Score(D)</td><td>Does memory add to debate?</td></tr>
+<tr><td>Memory without debate</td><td>Score(F) − Score(C)</td><td>Do notes alone help?</td></tr>
+<tr><td>Solo memory</td><td>Score(B) − Score(A)</td><td>Does memory help one model?</td></tr>
+<tr><td>Local versus frontier uplift</td><td>[E(L) − C(L)] − [E(F) − C(F)]</td><td>Does collaboration help local models more? Read cautiously.</td></tr>
+</table>
+<p>Differences are paired by task (replicates averaged first), with a seeded bootstrap 95% interval. The arms table also counts initial-to-final fixes and breaks, abstentions, invalid outputs, budget stops, tokens and cost per correct answer. The figures are pilot figures: operational checks, not evidence that multi-agent reasoning is better.</p>
+
+<h2 id="trouble">Troubleshooting</h2>
+<table>
+<tr><th>What you see</th><th>What it means</th><th>What to do</th></tr>
+<tr><td>Preflight: <em>does not offer 'X' to this key</em></td><td>The gateway key lists other models (for example a key made before a model swap)</td><td>Set the key's models on the gateway, or retarget the agent</td></tr>
+<tr><td>Preflight: <em>host reports Y loaded, not X</em></td><td>The server is serving a different model</td><td>Pin what is served, or wait for the planned model; never mix within an experiment</td></tr>
+<tr><td><code>transport_error</code> kind <code>load_refused</code></td><td>The server refused to load a model for lack of memory</td><td>The harness waits; free memory on the server if it persists</td></tr>
+<tr><td>Worker stopped after three failed runs</td><td>The circuit breaker: an endpoint is down</td><td>Check the endpoints, then requeue the failed runs</td></tr>
+<tr><td><code>slow_inference</code> flags</td><td>Replies below the agent's <code>min_tokens_per_s</code></td><td>Check for CPU fallback or a stalled GPU</td></tr>
+<tr><td>Parse failures with <code>truncated: true</code></td><td>Replies hit <code>max_tokens</code> (reasoning models count reasoning)</td><td>Raise the per-round budget for every arm equally</td></tr>
+<tr><td>Run failed: model mismatch</td><td>The server answered with a different model than the pinned one</td><td>Intended: the harness never continues on a substitute</td></tr>
+<tr><td>Preflight: MCP gateway unreachable</td><td>The console cannot reach the gateway's URL</td><td>Check <code>url</code> (or <code>url_env</code>) in the registry and the network path</td></tr>
+<tr><td>Agent logins says failing, expired or logged out</td><td>A worker's login on the gateway has lapsed</td><td>The gateway's administrator renews it on that host</td></tr>
+<tr><td><code>bad_request</code>: prompt over the limit</td><td>More than the gateway project's limit, or more than the model's context window</td><td>Raise the limit or switch the project to stdin delivery, and requeue; or shorten the context for every arm equally. The harness never cuts a prompt.</td></tr>
+</table>
+
+<div class="partbanner"><b>For developers</b><span class="muted">How it is built, what it guarantees, and how to change it without breaking those guarantees.</span></div>
+
+<h2 id="arch">Architecture</h2>
+<figure>
+<svg class="arch" viewBox="0 0 900 470" role="img" aria-label="Architecture diagram">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill: var(--line-2)"/></marker></defs>
+  <rect class="zone" x="10" y="10" width="230" height="450"/><text class="zl" x="22" y="30">People</text>
+  <rect class="zone" x="255" y="10" width="330" height="450"/><text class="zl" x="267" y="30">Harness (this repository)</text>
+  <rect class="zone" x="600" y="10" width="290" height="450"/><text class="zl" x="612" y="30">Models</text>
+  <rect class="human" x="30" y="60" width="190" height="56"/><text x="44" y="84">Operator console</text><text class="s" x="44" y="101">watch · judge · facilitate</text>
+  <rect class="human" x="30" y="150" width="190" height="56"/><text x="44" y="174">CLI</text><text class="s" x="44" y="191">parley … · scripts/</text>
+  <rect x="280" y="60" width="280" height="56"/><text x="294" y="84">API (FastAPI)</text><text class="s" x="294" y="101">auth · settings · live · metrics</text>
+  <rect class="hub" x="280" y="150" width="280" height="70"/><text x="294" y="174">Orchestrator + worker</text><text class="s" x="294" y="191">phases · budgets · retries</text><text class="s" x="294" y="207">context · prompts · preflight</text>
+  <rect x="280" y="250" width="135" height="56"/><text x="292" y="274">Evaluator</text><text class="s" x="292" y="291">blind scoring</text>
+  <rect x="425" y="250" width="135" height="56"/><text x="437" y="274">Memory</text><text class="s" x="437" y="291">gated writes</text>
+  <rect class="store" x="280" y="340" width="135" height="56"/><text x="292" y="364">Event log</text><text class="s" x="292" y="381">Postgres / SQLite</text>
+  <rect class="store" x="425" y="340" width="135" height="56"/><text x="437" y="364">Objects</text><text class="s" x="437" y="381">MinIO or files</text>
+  <rect x="620" y="60" width="250" height="50"/><text x="634" y="82">Vendor APIs</text><text class="s" x="634" y="98">Anthropic · OpenAI · Google</text>
+  <rect x="620" y="130" width="250" height="50"/><text x="634" y="152">Your servers</text><text class="s" x="634" y="168">llama.cpp · vLLM …</text>
+  <rect x="620" y="200" width="250" height="50"/><text x="634" y="222">Sessions on this machine</text><text class="s" x="634" y="238">Claude Code · Codex</text>
+  <rect x="620" y="270" width="250" height="50"/><text x="634" y="292">MCP servers</text><text class="s" x="634" y="308">model-serving tools</text>
+  <rect x="620" y="340" width="250" height="50"/><text x="634" y="362">Mock</text><text class="s" x="634" y="378">offline demo and tests</text>
+  <path d="M220,88 L280,88"/><path d="M220,178 L280,185"/><path d="M420,116 L420,150"/>
+  <path class="hot" d="M560,175 C590,175 590,85 620,85"/><path class="hot" d="M560,180 C590,180 590,155 620,155"/>
+  <path class="hot" d="M560,190 C590,190 590,225 620,225"/><path class="hot" d="M560,200 C590,200 590,295 620,295"/>
+  <path d="M560,210 C590,210 590,365 620,365"/>
+  <path d="M347,220 L347,250"/><path d="M492,220 L492,250"/><path d="M347,306 L347,340"/><path d="M492,306 L492,340"/><path d="M415,368 L425,368"/>
+</svg>
+<figcaption>Every model call goes out from the orchestrator through an adapter; every result comes back as an event. Nothing talks to a model directly, including agents to each other.</figcaption>
+</figure>
+<p>The harness is a single Python package. The API and the console run in one process (<code>parley serve</code>); workers run there too (the console's <strong>Run queued</strong>) or in any other process (<code>parley work</code>). They coordinate only through the database: a worker claims a queued run atomically, executes it, and writes events. The live map and the performance page read the same events, so they show workers in other processes as well.</p>
+
+<h2 id="modules">Code map</h2>
+<table>
+<tr><th>Module</th><th>Responsibility</th></tr>
+<tr><td><code>models.py</code></td><td>Typed envelopes: <code>ModelRequest</code>, <code>ModelReply</code>, <code>ModelAdapter</code>, the strict output contract <code>AgentOutput</code>, arms, phases, namespaces, the error classification.</td></tr>
+<tr><td><code>config.py</code></td><td>Model registry (endpoints, populations, judges) and experiment configuration, validated with Pydantic.</td></tr>
+<tr><td><code>orchestrator.py</code></td><td>Planning runs; executing the protocol (initial answers, barrier, critique and revision rounds, synthesis or aggregation, evaluation, memory write); budgets, retries, circuit breaker.</td></tr>
+<tr><td><code>context_builder.py</code>, <code>prompts.py</code></td><td>Exactly what each model sees; namespace and phase rules; quarantine of untrusted text.</td></tr>
+<tr><td><code>adapters/</code></td><td><code>anthropic</code>, <code>openai</code>, <code>gemini</code>, <code>local</code> (OpenAI-compatible HTTP), <code>harness</code> (Claude Code, Codex, MCP), <code>mock</code>.</td></tr>
+<tr><td><code>limits.py</code></td><td>Concurrency caps per endpoint and per model.</td></tr>
+<tr><td><code>preflight.py</code></td><td>Is every pinned model being served now: model lists, host topology, a one-token probe, vendor model lookups, CLI logins, MCP tool lists.</td></tr>
+<tr><td><code>events.py</code></td><td>The append-only event log over the database and the object store.</td></tr>
+<tr><td><code>evaluator.py</code>, <code>analysis.py</code></td><td>Blind scoring and the estimands.</td></tr>
+<tr><td><code>memory.py</code></td><td>Handover packets and gated memory writes.</td></tr>
+<tr><td><code>metrics.py</code>, <code>live.py</code></td><td>Operational metrics and the live topology, both derived from events.</td></tr>
+<tr><td><code>settings.py</code>, <code>secrets.py</code></td><td>Versioned configuration files and the write-only key store.</td></tr>
+<tr><td><code>sources.py</code>, <code>tasks.py</code></td><td>Canonical record import; task bank loading and freezing.</td></tr>
+<tr><td><code>exports.py</code></td><td>Audit bundles and their verification.</td></tr>
+<tr><td><code>storage/</code></td><td><code>LabDB</code> (PostgreSQL or SQLite) and the object stores (MinIO or filesystem).</td></tr>
+<tr><td><code>api.py</code>, <code>web/</code></td><td>The control plane and the console (plain HTML, CSS and JavaScript, no build step, no third-party code).</td></tr>
+</table>
+
+<h2 id="lifecycle">A run, step by step</h2>
+<ol>
+<li><strong>Plan.</strong> One run per population × arm × task × replicate, with a deterministic id and the full resolved configuration (agents, endpoints, seed) stored on the row and hashed.</li>
+<li><strong>Claim.</strong> A worker moves the oldest queued run (earliest timepoint first, so memory written at timepoint 1 exists for timepoint 2) to running.</li>
+<li><strong>Start.</strong> <code>run_started</code> records what each endpoint was serving. Memory arms receive a <code>memory_handover</code> built from their own scope.</li>
+<li><strong>Phase 0.</strong> Each agent answers blind. The context builder refuses peer material in this phase. <code>barrier_initial</code> follows the last answer.</li>
+<li><strong>Rounds (debate arms).</strong> A shuffled speaker order and fresh anonymous labels per round (<code>exchange</code>); critiques; revisions; <code>round_complete</code>. The debate stops early when the answers are unanimous or unchanged.</li>
+<li><strong>Synthesis or aggregation.</strong> A rotating synthesiser writes the joint answer and keeps the dissent; the ensemble arms take a majority vote.</li>
+<li><strong>Evaluation.</strong> Initial and final answers become blind submissions and are scored separately. The link back to the run is written only as an <code>evaluation_private</code> event.</li>
+<li><strong>Memory.</strong> Memory arms write a new memory version citing its source events, or a candidate awaiting approval.</li>
+</ol>
+<p>Every step has a step key (for example <code>r2:critique:l-bos-qwen:a0:reply</code>). Before acting, a step looks for its own event and reuses it, so an interrupted run resumes without repeating a model call that already returned.</p>
+<p>Each agent call writes a <code>context_snapshot</code> (the exact system prompt and messages, hashed), a <code>model_reply</code> per attempt (raw text, usage, latency, cost, sampling applied, reported model), and an <code>agent_message</code> with the validated output, or with <code>invalid: true</code> after the retry policy. Retries, outages, slow replies and mismatches are events too.</p>
+
+<h2 id="data">Data model and events</h2>
+<table>
+<tr><th>Table</th><th>Holds</th><th>Mutable</th></tr>
+<tr><td><code>experiments</code></td><td>slug, protocol version, source and task-bank hashes, configuration</td><td>no</td></tr>
+<tr><td><code>source_objects</code></td><td>imported files: hash, URI, normalisation, manifest</td><td>no</td></tr>
+<tr><td><code>runs</code></td><td>one task under one arm: configuration, status, worker, heartbeat</td><td>status fields only</td></tr>
+<tr><td><code>events</code></td><td>every step: type, step key, phase, round, actor, lineage, visibility, payload key and hash</td><td>no</td></tr>
+<tr><td><code>scores</code></td><td>metric values per submission, evaluator, rubric version</td><td>no (re-scores are new rows)</td></tr>
+<tr><td><code>submissions</code></td><td>blind submissions and their payloads</td><td>no</td></tr>
+<tr><td><code>memory_items</code>, <code>memory_resets</code></td><td>versioned memory per scope, with lineage; resets</td><td>no</td></tr>
+<tr><td><code>annotations</code></td><td>human notes and corrections, linked to their targets</td><td>no</td></tr>
+<tr><td><code>operator_actions</code></td><td>every human action</td><td>no</td></tr>
+</table>
+<p>Payloads live in the object store under content hashes. Event visibility is <code>experiment</code>, <code>operator</code> or <code>evaluation_private</code>; bundles leave out the last unless an admin asks for it.</p>
+
+<h2 id="integrity">Integrity and isolation rules</h2>
+<ul>
+<li><strong>Append-only.</strong> In PostgreSQL the service role has INSERT and SELECT only on evidence tables, and triggers refuse UPDATE, DELETE and TRUNCATE. Privacy deletion needs a separate admin login and is logged first.</li>
+<li><strong>Write-once objects.</strong> Writing an existing key with different bytes fails; every read checks the hash.</li>
+<li><strong>Namespaces.</strong> Answering agents can only be given <code>canonical_source</code> and <code>agent_memory</code> material. Answer keys are refused by the task loader in the visible file and by the context builder anywhere.</li>
+<li><strong>Untrusted text.</strong> Transcript, peer and human text is quarantined: links, URLs, markup and tool-call shapes are neutralised, override attempts are flagged, and the data is wrapped in delimiters that cannot be closed from inside.</li>
+<li><strong>Harness context is evidence.</strong> What a harness added (Codex's instructions and injected messages, Claude Code's start-up configuration, the exact command line) is stored by hash with every reply, so "what did this model see" includes the harness.</li>
+<li><strong>No substitution.</strong> The reported model is checked on every reply; there are no fallbacks to other models or endpoints.</li>
+<li><strong>Keys.</strong> Configurations name environment variables. Keys are never sent back by the API or written into events.</li>
+<li><strong>Configuration is evidence.</strong> Configurations are created, never overwritten; a planned experiment cannot be edited.</li>
+</ul>
+
+<h2 id="extend">Extending the lab</h2>
+<h3>A new model route</h3>
+<ol>
+<li>Write a class with <code>provider</code> and <code>async generate(request) -&gt; ModelReply</code> in <code>adapters/</code>. Raise <code>AdapterError</code> with a <code>kind</code> (<code>rate_limited</code>, <code>load_refused</code>, <code>unavailable</code>, <code>timeout</code>, <code>auth</code>, <code>bad_request</code>) so retries behave.</li>
+<li>Report the model the server says answered in <code>actual_model_id</code>, and what you could and could not control in <code>sampling_applied</code>.</li>
+<li>Wrap the call in <code>limits.endpoint_slot</code>.</li>
+<li>Add it to the provider list in <code>config.AgentSpec</code> and to <code>adapters/base.build_adapter</code>; add a probe in <code>preflight.py</code>.</li>
+<li>Test it against a fake server, as in <code>tests/test_lab_hardening.py</code>.</li>
+</ol>
+<h3>A new scoring method</h3>
+<p>Add <code>_m_&lt;name&gt;</code> to <code>Evaluator</code>, returning a <code>Verdict</code>. Name it in the answer key's <code>method</code>, and describe it in the bank's rubric before freezing.</p>
+<h3>A new arm</h3>
+<p>Add it to <code>models.Arm</code> with its properties, handle it in <code>_RunContext.go</code>, add its estimand to <code>analysis.ESTIMANDS</code>, and give it a letter and name in <code>web/app.js</code>. A new arm is a protocol change: record it in <code>docs/protocol-v0.1.md</code>.</p>
+
+<h2 id="cli">CLI reference</h2>
+<table>
+<tr><th>Command</th><th>Does</th></tr>
+<tr><td><code>parley migrate</code></td><td>Create or check the schema</td></tr>
+<tr><td><code>parley import-source PATH --kind transcript|handover|attachment|shareable_redacted [--normalise-line-endings] [--derived-from SHA]</code></td><td>Hash and store a source file; writes <code>source_manifest.json</code></td></tr>
+<tr><td><code>parley freeze-tasks DIR --by NAME</code></td><td>Freeze a task bank</td></tr>
+<tr><td><code>parley validate FILE [--kind experiment|registry]</code></td><td>Check a configuration</td></tr>
+<tr><td><code>parley preflight [--population P] [--no-probe]</code></td><td>Check that every pinned model is being served</td></tr>
+<tr><td><code>parley plan CONFIG [--tasks ID …]</code></td><td>Create the experiment and queue its runs</td></tr>
+<tr><td><code>parley work CONFIG [--max-runs N] [--worker-id ID] [--skip-preflight]</code></td><td>Execute queued runs</td></tr>
+<tr><td><code>parley runs EXPERIMENT [--status S]</code></td><td>List runs</td></tr>
+<tr><td><code>parley metrics [EXPERIMENT] [--json]</code></td><td>Latency, throughput, errors and cost per model</td></tr>
+<tr><td><code>parley harnesses [--capture claude-cli|codex-cli --model M] [--show SHA]</code></td><td>How each route is configured; record or print a harness context</td></tr>
+<tr><td><code>parley report EXPERIMENT [--metric M] [--include-facilitated]</code></td><td>Arms and estimands as JSON</td></tr>
+<tr><td><code>parley export EXPERIMENT OUT [--include-private]</code></td><td>Write an audit bundle</td></tr>
+<tr><td><code>parley verify-bundle FILE</code></td><td>Check a bundle against its manifest</td></tr>
+<tr><td><code>parley serve [--host H] [--port P]</code></td><td>Run the API and console</td></tr>
+<tr><td><code>parley demo</code></td><td>Set up the offline demo</td></tr>
+</table>
+<p><code>--models FILE</code> before the command chooses a registry. Settings come from the environment: <code>PARLEY_DATABASE_URL</code>, <code>PARLEY_OBJECT_STORE</code>, <code>PARLEY_OBJECT_ROOT</code>, <code>PARLEY_MODELS</code>, <code>PARLEY_API_TOKEN</code>, <code>PARLEY_ADMIN_TOKEN</code>, <code>PARLEY_BLIND_SALT</code>, <code>PARLEY_ADMIN_DATABASE_URL</code> and the MinIO variables (see <code>.env.example</code>).</p>
+
+<h2 id="api">API reference</h2>
+<p>Every endpoint needs <code>Authorization: Bearer &lt;token&gt;</code> and takes <code>X-Operator: &lt;name&gt;</code> for attribution. Interactive documentation is at <a href="/api/docs">/api/docs</a>.</p>
+<table>
+<tr><th>Area</th><th>Endpoints</th></tr>
+<tr><td>Status</td><td><code>GET /api/health</code> · <code>/api/whoami</code> · <code>/api/overview</code> · <code>/api/preflight</code> · <code>/api/status</code> · <code>/api/chat</code> · <code>/api/logins</code> · <code>/api/live</code> · <code>/api/metrics</code></td></tr>
+<tr><td>Harnesses</td><td><code>GET /api/harnesses</code> · <code>GET /api/harnesses/context/{sha}</code> · <code>POST /api/harnesses/capture</code> (admin, one call)</td></tr>
+<tr><td>Experiments</td><td><code>GET|POST /api/experiments</code> · <code>GET /api/experiments/{ref}</code> · <code>/report</code> · <code>/tasks</code> · <code>POST /worker</code> · <code>GET /memory</code> · <code>POST /memory/reset</code></td></tr>
+<tr><td>Runs</td><td><code>GET /api/runs</code> · <code>GET /api/runs/{id}</code> · <code>POST /api/runs/{id}/pause|resume|cancel|requeue|facilitate|continue|approve-memory|verify</code> · <code>GET /api/events</code></td></tr>
+<tr><td>Judging</td><td><code>GET /api/judging/queue</code> · <code>POST /api/judging/{submission_id}</code> · <code>GET /api/judging/reconcile</code></td></tr>
+<tr><td>Sources and notes</td><td><code>GET /api/sources</code> · <code>GET /api/sources/{sha}</code> · <code>GET|POST /api/annotations</code></td></tr>
+<tr><td>Settings</td><td><code>GET /api/settings</code> · <code>/file</code> · <code>/template</code> · <code>POST /validate</code> · <code>POST /save</code> (admin) · <code>POST /registry/activate</code> (admin) · <code>POST /api/settings/keys</code> and <code>DELETE /api/settings/keys/{name}</code> (admin)</td></tr>
+<tr><td>Audit</td><td><code>GET /api/exports/{ref}</code> (private parts: admin) · <code>GET /api/actions</code> · <code>POST /api/admin/privacy-delete</code> (admin)</td></tr>
+</table>
+
+<h2 id="deploy">Deployment and tests</h2>
+<p><code>docker compose up</code> starts PostgreSQL 17 and the API, each bound to 127.0.0.1; MinIO is optional (<code>--profile minio</code> with an image you supply). The schema is applied by the database owner; the API connects as <code>parley_service</code>, which cannot update or delete evidence. Put a reverse proxy with TLS in front of it before anyone reaches it over a network.</p>
+<p>The repository's <code>docs/</code> folder has the same material as this page, plus an operations runbook and a full reference.</p>
+<pre><code>.venv/bin/python -m pytest -q
+PARLEY_TEST_PG_DSN=postgresql://postgres:pw@127.0.0.1:55432/parley .venv/bin/python -m pytest -q   # also on PostgreSQL</code></pre>
+<p>The suite covers append-only enforcement, blind initial answers, answer-key isolation, prompt-injection quarantine, role rotation, crash and resume, retries and the circuit breaker against fake model gateways, preflight, blind judging, memory gating, facilitation, harness adapters (Claude Code, Codex, MCP), the key store, settings, metrics, the live map and audit bundles. Use a throwaway PostgreSQL server: the migration creates cluster-wide roles.</p>
+</article>
+</div>
+</body>
+</html>

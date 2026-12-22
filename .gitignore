@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+var/
+.env
+config/models.yaml
+config/experiment.yaml
+source_manifest.json
+*.tar.gz
+.DS_Store
+.claude/settings.local.json
+certs/
+src/parley/_build.json
